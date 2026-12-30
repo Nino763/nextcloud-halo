@@ -48,11 +48,33 @@ Nextcloud blocks external stylesheets by default. The **CSP Editor** app (`csp_e
    0 4 * * * OCC="docker exec -u www-data nextcloud php occ" sh /path/to/update-halo.sh
    ```
 
-If LaunchPad already has custom CSS from this theme, clear it in the LaunchPad settings.
+### LaunchPad
+
+`halo-launchpad.css` goes in the Custom CSS app with every option. LaunchPad's own CSS field removes imports and limits rules to its page, so leave that field empty.
+
+## Updates
+
+With option 2, new versions arrive automatically, but caches can delay them: up to about 12 hours on jsDelivr, and about a week in the browser. To get a new version sooner:
+
+1. Open the purge link of the file that changed:
+   - [halo-nextcloud.css](https://purge.jsdelivr.net/gh/Nino763/nextcloud-halo@main/halo-nextcloud.css)
+   - [halo-launchpad.css](https://purge.jsdelivr.net/gh/Nino763/nextcloud-halo@main/halo-launchpad.css)
+2. Add `?v=2` to the end of its address in the `@import` line, and increase the number each time.
+
+To stay on a fixed version, replace `@main` with a commit ID, such as `@2a4527cb18645e7475821b971f007cc592e7e551`. That file then no longer updates.
 
 ## Customization
 
-The settings are at the top of `halo-nextcloud.css`.
+The settings are at the top of `halo-nextcloud.css`. They can be edited there with option 1, or overridden below the `@import` lines with option 2:
+
+```css
+:root {
+    --s-backdrop-dim: .5;
+    --s-blur: 0px;
+}
+```
+
+With option 3, the script replaces the whole field, so overrides must be made in a fork.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
@@ -63,7 +85,7 @@ The settings are at the top of `halo-nextcloud.css`.
 
 ## Compatibility
 
-- Tested with Nextcloud 33 and 35 in Chromium, and LaunchPad 1.1.41.
+- Tested with Nextcloud 33 and 35 in Chromium, and LaunchPad 1.1.41. Also used with Brave on iPhone.
 - Dark for every account, including those set to light or high contrast.
 - Has no effect on the Nextcloud mobile and desktop apps.
 
