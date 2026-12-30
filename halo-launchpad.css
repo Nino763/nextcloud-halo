@@ -1,5 +1,5 @@
 /* =====================================================================
-   HALO for LaunchPad 2.0
+   HALO for LaunchPad 2.1
    Add-on for halo-nextcloud.css, whose settings it uses.
    Goes in the Custom CSS app, not in the LaunchPad settings.
    Tested with LaunchPad 1.1.41.
@@ -13,14 +13,13 @@ html .launchpad-workspace {
     isolation: isolate;
 }
 
-/* Background: the Nextcloud image, sharp at the top, black at the bottom */
-html .launchpad-workspace::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(0, 0, 0, .34), rgba(0, 0, 0, .12) 26%, rgba(0, 0, 0, .66) 68%, #000), var(--image-background, none) center / cover no-repeat, #000;
+/* Background: Nextcloud's own image, sharp at the top, black at the bottom.
+   Do not use var(--image-background) here: loaded from GitHub, its address
+   would point to the CDN instead of Nextcloud. */
+#body-user:has(.launchpad-workspace)::before {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .34), rgba(0, 0, 0, .12) 26%, rgba(0, 0, 0, .66) 68%, #000);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 html .launchpad-workspace.launchpad-workspace.launchpad-workspace .content,

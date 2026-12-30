@@ -14,9 +14,22 @@ Install the **Custom CSS** app (`theming_customcss`) first.
 2. Paste the whole content of `halo-nextcloud.css`, then `halo-launchpad.css` below it if LaunchPad is used.
 3. Save, then reload the page.
 
-### Option 2: update from GitHub
+### Option 2: load it from GitHub
 
-Nextcloud blocks external stylesheets, so an `@import` line does not work. `update-halo.sh` runs on the server instead: it downloads the files and saves them in the Custom CSS app. It replaces everything in that field.
+Nextcloud blocks external stylesheets by default. The **CSP Editor** app (`csp_editor`) can allow this account's files only.
+
+1. Install **CSP Editor**, then open **Administration settings > Additional settings**.
+2. Choose the **Style** policy type, enter `https://cdn.jsdelivr.net/gh/Nino763/` and create it.
+3. Replace the custom CSS with these lines (the second one is for LaunchPad):
+
+   ```css
+   @import url("https://cdn.jsdelivr.net/gh/Nino763/nextcloud-halo@main/halo-nextcloud.css");
+   @import url("https://cdn.jsdelivr.net/gh/Nino763/nextcloud-halo@main/halo-launchpad.css");
+   ```
+
+### Option 3: update with a script
+
+`update-halo.sh` runs on the server, without changing the security policy: it downloads the files and saves them in the Custom CSS app. It replaces everything in that field.
 
 1. Download `update-halo.sh` to the server and read it.
 2. Run it with the `occ` command of the installation:
