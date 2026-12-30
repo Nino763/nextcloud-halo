@@ -1,0 +1,707 @@
+/* =====================================================================
+   HALO for Nextcloud 1.2
+   Tested with Nextcloud 33 and 35. No external fonts or images.
+   Installation and updates: see README.md
+
+   CONTENTS
+     1. Settings              6. Files
+     2. Nextcloud variables   7. Buttons, fields, switches
+     3. Base and background   8. Menus and dialogs
+     4. Top bar               9. Dashboard
+     5. Sidebar              10. Sign-in and accessibility
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SETTINGS - everything meant to be customized
+   ===================================================================== */
+:root {
+    /* Colors */
+    --s-bg: #000;
+    --s-surface: #1c1c1e;
+    --s-surface-raised: #2c2c2e;
+    --s-text: #f5f5f7;
+    --s-text-2: rgba(235, 235, 245, .68);
+    --s-text-3: rgba(235, 235, 245, .42);
+    --s-accent: #fff;                      /* buttons, active item */
+    --s-accent-hover: #d9d9de;
+    --s-on-accent: #000;                   /* text on the accent color */
+    --s-on-accent-icon: invert(100%);      /* "none" for a dark accent */
+    --s-link: #4aa3ff;                     /* links, active field */
+    --s-positive: #30d158;                 /* switches */
+    --s-folder: var(--color-primary-element, #0082c9); /* folders: the
+                                              Nextcloud accent color */
+    --s-on-folder: var(--color-primary-element-text, #fff); /* symbol on top */
+
+    /* Frosted glass. Set --s-blur to 0px on slow devices */
+    --s-blur: 28px;
+    --s-glass: rgba(44, 44, 48, .58);
+    --s-glass-strong: rgba(30, 30, 33, .82);
+    --s-hairline: rgba(255, 255, 255, .13);
+
+    /* Background image (the one chosen in Nextcloud) */
+    --s-backdrop-blur: 70px;               /* blur behind the apps */
+    --s-backdrop-dim: .72;                 /* 0: bright image. 1: full black */
+
+    /* Rounded corners */
+    --s-radius-card: 12px;
+    --s-radius-panel: 20px;
+
+    --s-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Inter", "Segoe UI Variable Display", "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --s-easing: cubic-bezier(.22, .8, .24, 1);
+}
+
+
+/* =====================================================================
+   2. NEXTCLOUD VARIABLES - the theme is dark for everyone,
+      whatever light or dark mode the account uses
+   ===================================================================== */
+html body[data-themes][data-themes] {
+    color-scheme: dark;
+
+    --color-main-background: var(--s-surface);
+    --color-main-background-rgb: 28, 28, 30;
+    --color-main-background-translucent: var(--s-glass-strong);
+    --color-main-background-blur: var(--s-glass);
+    --filter-background-blur: blur(var(--s-blur)) saturate(170%);
+    --color-background-hover: rgba(255, 255, 255, .08);
+    --color-background-dark: rgba(255, 255, 255, .1);
+    --color-background-darker: rgba(255, 255, 255, .18);
+    --color-placeholder-light: rgba(255, 255, 255, .08);
+    --color-placeholder-dark: rgba(255, 255, 255, .16);
+
+    --color-main-text: var(--s-text);
+    --color-text-maxcontrast: var(--s-text-2);
+    --color-text-maxcontrast-default: var(--s-text-2);
+    --color-text-maxcontrast-background-blur: rgba(235, 235, 245, .74);
+    --color-text-light: var(--s-text);
+    --color-text-lighter: var(--s-text-2);
+
+    --color-border: rgba(255, 255, 255, .08);
+    --color-border-dark: rgba(255, 255, 255, .14);
+    --color-border-maxcontrast: rgba(255, 255, 255, .38);
+    --color-scrollbar: rgba(255, 255, 255, .24) transparent;
+    --color-box-shadow-rgb: 0, 0, 0;
+    --color-box-shadow: rgba(0, 0, 0, .5);
+    --color-loading-light: #777;
+    --color-loading-dark: #ccc;
+
+    --color-primary: var(--s-accent);
+    --color-primary-text: var(--s-on-accent);
+    --color-primary-hover: var(--s-accent-hover);
+    --color-primary-element: var(--s-accent);
+    --color-primary-element-hover: var(--s-accent-hover);
+    --color-primary-element-text: var(--s-on-accent);
+    --color-primary-element-text-dark: rgba(0, 0, 0, .7);
+    --color-primary-light: rgba(255, 255, 255, .13);
+    --color-primary-light-hover: rgba(255, 255, 255, .22);
+    --color-primary-light-text: var(--s-text);
+    --color-primary-element-light: rgba(255, 255, 255, .13);
+    --color-primary-element-light-hover: rgba(255, 255, 255, .22);
+    --color-primary-element-light-text: var(--s-text);
+    --gradient-primary-background: var(--s-accent);
+    --color-background-plain: var(--s-bg);
+    --color-background-plain-text: var(--s-text);
+
+    /* Status colors: dark versions, readable on glass */
+    --color-error: #4a1d1b;
+    --color-error-hover: #63241f;
+    --color-error-text: #ffb4ae;
+    --color-text-error: #ff6961;
+    --color-element-error: #ff453a;
+    --color-warning: #42330d;
+    --color-warning-hover: #574312;
+    --color-warning-text: #ffe2a0;
+    --color-element-warning: #ffd60a;
+    --color-success: #12351d;
+    --color-success-hover: #184727;
+    --color-success-text: #b9f3c9;
+    --color-text-success: #4cd971;
+    --color-element-success: var(--s-positive);
+    --color-info: #10304e;
+    --color-info-hover: #174067;
+    --color-info-text: #a9d4ff;
+    --color-element-info: var(--s-link);
+    --color-favorite: #ffd60a;
+
+    /* Icons: light on the background, inverted on the accent */
+    --background-invert-if-dark: invert(100%);
+    --background-invert-if-bright: no;
+    --background-image-invert-if-bright: no;
+    --primary-invert-if-bright: var(--s-on-accent-icon);
+    --primary-invert-if-dark: no;
+    --header-menu-icon-mask: none;
+
+    --font-face: var(--s-font);
+    --border-radius-small: 6px;
+    --border-radius-element: 10px;
+    --border-radius-large: 10px;
+    --border-radius-container: 16px;
+    --border-radius-container-large: var(--s-radius-panel);
+    --border-radius-rounded: var(--s-radius-panel);
+
+    --header-height: 60px;
+}
+
+
+/* =====================================================================
+   3. BASE AND BACKGROUND
+   ===================================================================== */
+html {
+    background-color: var(--s-bg);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--s-font);
+}
+
+body {
+    letter-spacing: -.008em;
+    isolation: isolate;                   /* keeps the veil above the image */
+}
+
+h1, h2, h3 {
+    letter-spacing: -.018em;
+}
+
+::selection {
+    background: rgba(255, 255, 255, .28);
+}
+
+/* The background image becomes a colored glow behind the apps */
+#body-user::before,
+#body-settings::before,
+#body-public::before,
+#body-login::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(0, 0, 0, var(--s-backdrop-dim));
+    -webkit-backdrop-filter: blur(var(--s-backdrop-blur)) saturate(150%);
+    backdrop-filter: blur(var(--s-backdrop-blur)) saturate(150%);
+}
+
+
+/* =====================================================================
+   4. TOP BAR - floating capsules
+   ===================================================================== */
+#header:not(.header-guest) {
+    padding-inline: 8px;
+}
+
+/* The glass sits on ::before: on the bar itself, it would move the menus
+   that open inside. */
+#header .app-menu__list,
+#header .header-end {
+    position: relative;
+}
+
+#header .app-menu__list::before,
+#header .header-end::before,
+#header .app-menu:not(:has(.app-menu__list))::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 99px;
+    background: var(--s-glass);
+    -webkit-backdrop-filter: blur(var(--s-blur)) saturate(170%);
+    backdrop-filter: blur(var(--s-blur)) saturate(170%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 8px 30px rgba(0, 0, 0, .28);
+    pointer-events: none;
+}
+
+#header .header-end {
+    align-self: center;
+    height: 44px;
+    margin-inline-end: 4px;
+    padding-inline: 4px;
+}
+
+#header .header-end > *,
+#header .header-end .header-menu,
+#header .header-end .header-menu__trigger {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-block: 0;
+}
+
+#header .header-end .header-menu__trigger:hover {
+    background: none !important;
+    opacity: 1;
+}
+
+/* Wide enough not to clip the avatar or its outline */
+#header .header-end .header-menu,
+#header .header-end .header-menu__trigger {
+    width: 40px;
+    min-width: 40px;
+    margin-inline: 0;
+    overflow: visible;
+}
+
+#header .header-end > #user-menu {
+    margin-inline: 0;
+}
+
+/* Nextcloud 34 and later: app launcher and current app */
+#header .app-menu:not(:has(.app-menu__list)) {
+    position: relative;
+    align-self: center;
+    height: 44px;
+    padding-inline: 4px;
+}
+
+#header .app-menu .v-popper,
+#header .app-menu .app-menu__trigger {
+    display: flex;
+    align-items: center;
+    height: 44px;
+}
+
+#header .app-menu .app-menu__waffle,
+#header .app-menu .app-menu__current-app {
+    height: 36px !important;
+    min-height: 36px !important;
+}
+
+#header .app-menu .app-menu__waffle {
+    width: 36px !important;
+    min-width: 36px !important;
+}
+
+#header .app-menu .app-menu__waffle,
+#header .app-menu .app-menu__current-app {
+    border-radius: 99px !important;
+}
+
+#header .app-menu .app-menu__waffle:hover:not(:disabled),
+#header .app-menu .app-menu__current-app:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, .14) !important;
+}
+
+#header .app-menu__current-app-name {
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+#header .unified-search-input__field {
+    --resting-background: var(--s-glass);
+    --resting-background-hover: rgba(70, 70, 75, .66);
+    height: 40px;
+    border-radius: 99px;
+    -webkit-backdrop-filter: blur(var(--s-blur)) saturate(170%);
+    backdrop-filter: blur(var(--s-blur)) saturate(170%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline);
+}
+
+/* Search stays centered and the right capsule fits its buttons */
+#header:has(> .header-center) > .header-end {
+    flex: 0 0 auto;
+}
+
+@media (min-width: 1025px) {
+    #header:has(> .header-center) {
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) minmax(0, 480px) minmax(max-content, 1fr);
+        grid-template-rows: 100%;
+        column-gap: 16px;
+    }
+
+    #header:has(> .header-center) > .header-center {
+        align-self: center;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    #header:has(> .header-center) > .header-end {
+        justify-self: end;
+    }
+}
+
+/* Nextcloud 33 and earlier: one icon per app */
+#header .app-menu__list {
+    align-self: center;
+    gap: 2px;
+    height: 44px;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+#header .app-menu-entry {
+    width: 44px;
+    height: 36px;
+}
+
+#header .app-menu-entry__link {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 99px;
+    transition: background .25s;
+}
+
+#header .app-menu-entry:hover .app-menu-entry__link {
+    background: rgba(255, 255, 255, .14);
+}
+
+#header .app-menu-entry--active .app-menu-entry__link,
+#header .app-menu-entry--active:hover .app-menu-entry__link {
+    background: var(--s-accent);
+}
+
+#header .app-menu-entry--active .app-menu-icon__icon {
+    filter: var(--s-on-accent-icon);
+}
+
+#header .app-menu-entry--active::before {
+    display: none;
+}
+
+/* The name appears below the capsule, without moving the icons */
+#header .app-menu-entry .app-menu-entry__icon {
+    margin-block-end: 0 !important;
+}
+
+#header .app-menu-entry .app-menu-entry__label {
+    top: calc(100% + 8px);
+    bottom: auto;
+    max-width: none !important;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--s-surface-raised);
+    color: var(--s-text);
+    font-weight: 600 !important;
+    letter-spacing: 0;
+    white-space: nowrap;
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+#header .app-menu-entry:hover .app-menu-entry__label,
+#header .app-menu-entry:focus-within .app-menu-entry__label {
+    opacity: 1 !important;
+}
+
+
+/* =====================================================================
+   5. SIDEBAR
+   ===================================================================== */
+#content,
+#content-vue {
+    box-shadow: inset 0 0 0 .5px var(--s-hairline);
+}
+
+.app-navigation.app-navigation,
+#app-navigation {
+    border-inline-end-color: var(--color-border);
+}
+
+.app-navigation .app-navigation-entry.app-navigation-entry,
+#app-navigation li > a {
+    border-radius: var(--s-radius-card);
+}
+
+.app-navigation .app-navigation-entry.active.active.active,
+.app-navigation .app-navigation-entry.active.active.active:hover,
+#app-navigation li.active > a {
+    background-color: var(--s-accent) !important;
+    color: var(--s-on-accent) !important;
+}
+
+.app-navigation .app-navigation-entry.active.active::before {
+    display: none;                        /* side line of Nextcloud 35 */
+}
+
+.app-navigation .app-navigation-entry.active.active > .app-navigation-entry-link,
+.app-navigation .app-navigation-entry.active.active > .app-navigation-entry-link *,
+.app-navigation .app-navigation-entry.active.active > .app-navigation-entry__utils .button-vue,
+.app-navigation .app-navigation-entry.active.active > .icon-collapse,
+#app-navigation li.active > a * {
+    color: var(--s-on-accent) !important;
+}
+
+/* Image icons keep their own color on the accent */
+.app-navigation .app-navigation-entry.active.active > .app-navigation-entry-link img {
+    filter: none;
+}
+
+body .app-navigation-toggle.app-navigation-toggle.app-navigation-toggle:not(:hover) {
+    background-color: transparent;
+}
+
+.app-navigation .app-navigation-entry__children.app-navigation-entry__children {
+    background-color: transparent;
+}
+
+
+/* =====================================================================
+   6. FILES AND CONTENT
+   ===================================================================== */
+/* Translucent content: the background glow stays visible */
+body .app-content.app-content.app-content,
+#app-content {
+    background-color: rgba(0, 0, 0, .42);
+}
+
+body .app-sidebar.app-sidebar.app-sidebar,
+#app-sidebar {
+    background: var(--s-glass-strong);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+}
+
+/* Sticky headers: opaque, so rows do not show through */
+body .files-list.files-list .files-list__filters.files-list__filters,
+body .files-list.files-list .files-list__thead.files-list__thead {
+    background-color: #121214;
+}
+
+body .files-list.files-list .files-list__tfoot.files-list__tfoot {
+    background-color: transparent;
+}
+
+.files-list__row-icon .folder-icon,
+.files-list__row-icon .folder-open-icon,
+.files-list-drag-image__icon .material-design-icon.folder-icon.folder-icon,
+[class*="file-picker__file-icon--primary"][class*="file-picker"] {
+    color: var(--s-folder);
+}
+
+body .files-list.files-list .files-list__row-icon-overlay:not(.files-list__row-icon-overlay--file) {
+    color: var(--s-on-folder);
+}
+
+.files-list__row-icon-preview-container {
+    border-radius: 6px !important;
+}
+
+/* The folder's welcome text sits on the background, without a frame */
+.files-list__header-workspace {
+    --color-main-background: transparent;
+    --color-main-background-translucent: transparent;
+}
+
+/* Grid view: cards that lift on hover */
+.files-list--grid .files-list__row.files-list__row {
+    border-radius: var(--s-radius-panel);
+}
+
+.files-list--grid .files-list__row-icon-preview-container {
+    border-radius: var(--s-radius-card) !important;
+    background: var(--s-surface);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .34);
+    transition: transform .42s var(--s-easing), box-shadow .42s var(--s-easing);
+}
+
+.files-list--grid .files-list__row-icon-preview {
+    object-fit: cover !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .files-list--grid .files-list__row:hover .files-list__row-icon-preview-container {
+        transform: scale(1.05);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, .58);
+    }
+}
+
+
+/* =====================================================================
+   7. BUTTONS, FIELDS, SWITCHES
+   ===================================================================== */
+body .button-vue.button-vue.button-vue:not([class*="formBox"]),
+button.primary,
+input[type="submit"],
+a.button,
+.button {
+    border-radius: 99px;
+}
+
+.button-vue.button-vue--vue-primary,
+.button-vue.button-vue--primary {
+    font-weight: 600;
+}
+
+/* In a list, a button follows the shape of its row */
+body .files-list__row-name-link.files-list__row-name-link.files-list__row-name-link.files-list__row-name-link {
+    border-radius: var(--border-radius-element);
+}
+
+.input-field .input-field__input.input-field__input,
+.textarea .textarea__input.textarea__input,
+.vs__dropdown-toggle.vs__dropdown-toggle {
+    border-color: transparent;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, .1);
+    box-shadow: inset 0 0 0 1px transparent;
+}
+
+.input-field .input-field__input.input-field__input:hover:not(:disabled),
+.textarea .textarea__input.textarea__input:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, .13);
+    box-shadow: inset 0 0 0 1px var(--s-hairline);
+}
+
+.input-field .input-field__input.input-field__input:focus:not(:disabled),
+.textarea .textarea__input.textarea__input:focus:not(:disabled),
+.vs--open .vs__dropdown-toggle.vs__dropdown-toggle {
+    outline: none !important;
+    background-color: rgba(255, 255, 255, .14);
+    box-shadow: inset 0 0 0 1.5px var(--s-link) !important;
+}
+
+.input-field .input-field__label.input-field__label.input-field__label,
+.textarea .textarea__label.textarea__label.textarea__label {
+    border-radius: 6px;
+}
+
+/* Green switches */
+.checkbox-radio-switch-switch.checkbox-radio-switch--checked .checkbox-radio-switch__icon,
+.checkbox-radio-switch-switch.checkbox-radio-switch--checked .checkbox-radio-switch__icon *,
+input[role="switch"]:checked + .icon-vue svg {
+    color: var(--s-positive) !important;
+}
+
+
+/* =====================================================================
+   8. MENUS AND DIALOGS
+   ===================================================================== */
+.v-popper__popper .v-popper__inner.v-popper__inner.v-popper__inner,
+#header .header-menu__wrapper.header-menu__wrapper {
+    border-radius: 20px !important;
+    background: var(--s-glass-strong) !important;
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+}
+
+#header .header-menu__wrapper.header-menu__wrapper {
+    margin-block-start: 6px;
+    filter: none;
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 24px 70px rgba(0, 0, 0, .6);
+}
+
+#header .header-menu__content,
+body .app-menu__popover.app-menu__popover.app-menu__popover,
+body .app-menu-actions.app-menu-actions.app-menu-actions,
+body .app-menu-actions__submenu.app-menu-actions__submenu.app-menu-actions__submenu {
+    background: transparent;
+}
+
+/* Same gap below the bar as the menus on the right */
+.app-menu__popover-base.app-menu__popover-base .v-popper__wrapper {
+    margin-block-start: 0;
+}
+
+#header .header-menu__caret,
+#header .header-menu__carret,
+.v-popper__popper .v-popper__arrow-container {
+    display: none;
+}
+
+/* A "filter" here would disable the glass blur: the shadow is on the menu */
+.v-popper__popper .v-popper__wrapper.v-popper__wrapper {
+    filter: none !important;
+}
+
+.v-popper__popper .v-popper__inner.v-popper__inner.v-popper__inner {
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 16px 44px rgba(0, 0, 0, .5) !important;
+}
+
+.modal-mask {
+    background-color: rgba(0, 0, 0, .55) !important;
+}
+
+/* Full-screen windows (viewer, editor) keep their background */
+.modal-wrapper:not(.modal-wrapper--full) > .modal-container.modal-container {
+    border-radius: var(--s-radius-panel);
+    background-color: var(--s-glass-strong);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(180%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 24px 70px rgba(0, 0, 0, .6);
+}
+
+.toastify.toast.toast {
+    border-radius: 16px;
+    background: var(--s-surface-raised);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+
+
+/* =====================================================================
+   9. DASHBOARD - sharp image at the top, black at the bottom
+   ===================================================================== */
+#body-user:has(#app-dashboard)::before {
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, .3), transparent 26%),
+        linear-gradient(180deg, rgba(0, 0, 0, .12) 32%, rgba(0, 0, 0, .72) 72%, var(--s-bg) 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+#content:has(#app-dashboard) {
+    box-shadow: none;
+}
+
+#app-dashboard > h2 {
+    font-size: clamp(2rem, 3.4vw, 3rem) !important;
+    font-weight: 700;
+    letter-spacing: -.022em;
+}
+
+#app-dashboard .panel {
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+
+/* =====================================================================
+   10. SIGN-IN AND ACCESSIBILITY
+   ===================================================================== */
+#body-login::before {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .72));
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+}
+
+#body-login .guest-box:not(footer),
+#body-login .body-login-container {
+    padding: 24px;
+    border-radius: 26px;
+    background-color: var(--s-glass);
+    -webkit-backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(170%);
+    backdrop-filter: blur(calc(var(--s-blur) * 1.4)) saturate(170%);
+    box-shadow: inset 0 0 0 .5px var(--s-hairline), 0 30px 80px rgba(0, 0, 0, .5);
+}
+
+#body-login .guest-box.login-box {
+    width: min(360px, calc(100vw - 32px));
+}
+
+#body-login footer.guest-box {
+    border-radius: 99px;
+    padding-inline: 18px;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .files-list--grid .files-list__row-icon-preview-container {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root {
+        --s-blur: 0px;
+        --s-glass: #2a2a2d;
+        --s-glass-strong: #1e1e21;
+    }
+}

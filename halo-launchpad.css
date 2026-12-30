@@ -1,0 +1,253 @@
+/* =====================================================================
+   HALO for LaunchPad 2.0
+   Add-on for halo-nextcloud.css, whose settings it uses.
+   Goes in the Custom CSS app, not in the LaunchPad settings.
+   Tested with LaunchPad 1.1.41.
+   ===================================================================== */
+html .launchpad-workspace {
+    --lp-glass: var(--s-glass, rgba(44, 44, 48, .58));
+    --lp-line: var(--s-hairline, rgba(255, 255, 255, .13));
+    --lp-radius: var(--s-radius-panel, 20px);
+    --lp-blur: blur(var(--s-blur, 28px)) saturate(170%);
+    --lp-ease: var(--s-easing, cubic-bezier(.22, .8, .24, 1));
+    isolation: isolate;
+}
+
+/* Background: the Nextcloud image, sharp at the top, black at the bottom */
+html .launchpad-workspace::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .34), rgba(0, 0, 0, .12) 26%, rgba(0, 0, 0, .66) 68%, #000), var(--image-background, none) center / cover no-repeat, #000;
+}
+
+html .launchpad-workspace.launchpad-workspace.launchpad-workspace .content,
+html .launchpad-workspace.launchpad-workspace.launchpad-workspace .app-content.app-content.app-content,
+html .launchpad-workspace.launchpad-workspace.launchpad-workspace .launchpad-container {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Title */
+html .launchpad-workspace.launchpad-workspace .lp-title-widget .lp-title-widget__title {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.022em;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, .35);
+}
+
+html .launchpad-workspace.launchpad-workspace .lp-title-widget .lp-title-widget__date {
+    color: var(--color-main-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+}
+
+/* Glass cards, including clock and weather */
+html .launchpad-workspace.launchpad-workspace.launchpad-workspace .cn-widget-wrapper:not(.cn-widget-wrapper--borderless),
+html .launchpad-workspace.launchpad-workspace.launchpad-workspace .cn-widget-wrapper:has(.clock-widget, .weather-widget) {
+    border: 0;
+    border-radius: var(--lp-radius);
+    background: var(--lp-glass);
+    -webkit-backdrop-filter: var(--lp-blur);
+    backdrop-filter: var(--lp-blur);
+    box-shadow: inset 0 0 0 .5px var(--lp-line), 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-calendar-widget,
+html .launchpad-workspace.launchpad-workspace .cn-notepad-widget,
+html .launchpad-workspace.launchpad-workspace .cn-notepad-widget__textarea {
+    background: transparent !important;
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-notepad-widget__textarea {
+    border: 0;
+    box-shadow: none;
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-nc-widget-widget__item-initials {
+    border-radius: 50%;
+}
+
+/* Clock and weather */
+html .launchpad-workspace.launchpad-workspace .clock-widget__time {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+html .launchpad-workspace.launchpad-workspace .weather-widget__temp {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+/* Banners: the background color set in the editor gives the light */
+html .launchpad-workspace.launchpad-workspace .grid-stack-item:has(.tile-widget, .cn-header-widget) > .grid-stack-item-content,
+html .launchpad-workspace.launchpad-workspace .cn-widget-wrapper:has(.cn-header-widget),
+html .launchpad-workspace.launchpad-workspace .cn-widget-wrapper__content:has(.cn-header-widget) {
+    overflow: visible;
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-header-widget {
+    min-height: 0;
+    border-radius: var(--lp-radius);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+    transition: transform .42s var(--lp-ease), box-shadow .42s var(--lp-ease);
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-header-widget::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(70% 120% at 92% 0, rgba(255, 255, 255, .34), transparent 62%), linear-gradient(20deg, rgba(0, 0, 0, .62), transparent 72%);
+    box-shadow: inset 0 0 0 .5px var(--lp-line);
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-header-widget__content {
+    z-index: 2 !important;
+    padding: 24px 26px !important;
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-header-widget .cn-header-widget__title {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.022em;
+}
+
+html .launchpad-workspace.launchpad-workspace .grid-stack-item[gs-h="4"] .cn-header-widget .cn-header-widget__title {
+    font-size: clamp(28px, 3vw, 42px);
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-header-widget .cn-header-widget__subtitle {
+    font-size: 16px;
+    opacity: .86;
+}
+
+html .launchpad-workspace.launchpad-workspace .cn-header-widget a {
+    margin-top: 8px;
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    color: #000 !important;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+/* The whole banner is clickable, except while editing */
+html .launchpad-workspace.launchpad-workspace .launchpad-widget:not(.launchpad-widget--editing) .cn-header-widget__content {
+    position: static !important;
+}
+
+html .launchpad-workspace.launchpad-workspace .launchpad-widget:not(.launchpad-widget--editing) .cn-header-widget__content > * {
+    z-index: 2;
+}
+
+html .launchpad-workspace.launchpad-workspace .launchpad-widget:not(.launchpad-widget--editing) .cn-header-widget__content > :not(a) {
+    position: relative;
+}
+
+html .launchpad-workspace.launchpad-workspace .launchpad-widget:not(.launchpad-widget--editing) .cn-header-widget a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Shortcuts */
+html .launchpad-workspace.launchpad-workspace .tile-widget {
+    border-radius: var(--lp-radius);
+    background: radial-gradient(120% 140% at 0 0, color-mix(in srgb, var(--tile-bg-color) 62%, transparent), transparent 68%), var(--lp-glass) !important;
+    -webkit-backdrop-filter: var(--lp-blur);
+    backdrop-filter: var(--lp-blur);
+    box-shadow: inset 0 0 0 .5px var(--lp-line), 0 14px 36px rgba(0, 0, 0, .34);
+    transition: transform .42s var(--lp-ease), box-shadow .42s var(--lp-ease);
+}
+
+html .launchpad-workspace.launchpad-workspace .tile-widget .tile-widget__link {
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 0 18px;
+    border-radius: inherit;
+    background: transparent !important;
+    text-decoration: none !important;
+    opacity: 1;
+    transform: none;
+}
+
+html .launchpad-workspace.launchpad-workspace .tile-widget .tile-widget__icon {
+    box-sizing: border-box;
+    width: 38px;
+    min-width: 0;
+    height: 38px;
+    padding: 8px;
+    border-radius: 11px;
+    background: var(--tile-bg-color) !important;
+}
+
+html .launchpad-workspace.launchpad-workspace .tile-widget .tile-widget__title {
+    font-size: 16px;
+    letter-spacing: -.01em;
+    text-align: start;
+}
+
+/* A tall tile becomes a card: icon at the top, name at the bottom */
+html .launchpad-workspace.launchpad-workspace .grid-stack-item:is([gs-h="3"], [gs-h="4"], [gs-h="5"], [gs-h="6"]) .tile-widget .tile-widget__link {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px;
+}
+
+html .launchpad-workspace.launchpad-workspace .grid-stack-item:is([gs-h="3"], [gs-h="4"], [gs-h="5"], [gs-h="6"]) .tile-widget .tile-widget__icon {
+    width: 60px;
+    height: 60px;
+    padding: 13px;
+    border-radius: 17px;
+}
+
+html .launchpad-workspace.launchpad-workspace .grid-stack-item:is([gs-h="3"], [gs-h="4"], [gs-h="5"], [gs-h="6"]) .tile-widget .tile-widget__title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+/* Hover and keyboard */
+html .launchpad-workspace.launchpad-workspace a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html .launchpad-workspace.launchpad-workspace .tile-widget:hover,
+    html .launchpad-workspace.launchpad-workspace .cn-header-widget:hover {
+        transform: scale(1.018);
+        box-shadow: 0 24px 54px rgba(0, 0, 0, .55);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html .launchpad-workspace.launchpad-workspace .tile-widget,
+    html .launchpad-workspace.launchpad-workspace .cn-header-widget {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+/* Edit bar: dark, with a readable Save button */
+html .launchpad-workspace.launchpad-workspace [class*="edit-bar"] {
+    --color-primary-element: #2c2c2e;
+    --color-primary-element-hover: #3a3a3c;
+    --color-primary-element-text: #f5f5f7;
+}
